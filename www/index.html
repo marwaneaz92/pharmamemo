@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1565C0">
+<title>PharmaMemo</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="splash"><img src="logo.png" alt=""><h1>PharmaMemo</h1><p id="splashSub">Medicine Memory</p></div>
+<header id="top"><img src="logo.png" alt=""><div><b>PharmaMemo</b><small id="subt">Medicine Memory</small></div></header>
+<main id="app"></main>
+<nav id="nav"></nav>
+<div id="toast"></div>
+<input type="file" id="pc" accept="image/*" capture="environment" hidden>
+<input type="file" id="pg" accept="image/*" hidden>
+<input type="file" id="rf" accept=".json,.zip,application/json,application/zip" hidden>
+<script src="lib/jszip.min.js"></script>
+<script src="srs.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
