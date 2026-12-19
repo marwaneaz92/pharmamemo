@@ -1,0 +1,15 @@
+const S = require('./www/srs.js'), assert = require('assert'), D = 864e5, t0 = 1e12;
+let m = S.newMed({ name: 'Doliprane 1000' });
+assert.equal(S.status(m), 'new'); assert(m.due <= t0);
+S.answer(m, 'ok', t0); assert.equal(m.due, t0 + 3 * D); assert.equal(S.status(m), 'learning');
+S.answer(m, 'ok', t0); assert.equal(m.due, t0 + 7 * D);
+S.answer(m, 'ok', t0); assert.equal(m.due, t0 + 14 * D); assert.equal(S.status(m), 'memorized');
+S.answer(m, 'ok', t0); assert.equal(m.due, t0 + 30 * D);
+S.answer(m, 'no', t0); assert.equal(m.due, t0); assert.equal(S.status(m), 'difficult'); assert.equal(m.stage, 0);
+S.answer(m, 'forgot', t0); assert.equal(m.due, t0 + D);
+assert.equal(S.norm('  DOLIPRANE   1000 '), 'doliprane 1000');
+const meds = Array.from({ length: 30 }, (_, i) => S.newMed({ name: 'M' + i }));
+assert.equal(S.pick(meds, 'any', 10).length, 10); assert.equal(S.pick(meds, 'any', 0).length, 30);
+assert.equal(S.pick(meds, 'due', 50, t0).length, 30);
+assert.notDeepEqual(S.pick(meds, 'any', 0).map(x => x.name), meds.map(x => x.name));
+console.log('SRS tests passed');

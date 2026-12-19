@@ -28,4 +28,4 @@ Camera permission: add `<uses-permission android:name="android.permission.CAMERA
 - **Settings → Backup**: export JSON, ZIP with photos, or restore. Restoring merges and never deletes existing data.
 
 ## Project layout
-`www/` app · `assets/` icon + splash sources (`scripts/make-icons.py` regenerates them) · `scripts/test-srs.js` repetition tests · `.github/workflows/build-apk.yml` CI.
+`www/` app · `assets/` icon + splash sources (`scripts/make-icons.py` regenerates them) · `test-srs.js` repetition tests (root-level for reliable GitHub Actions execution) · `.github/workflows/build-apk.yml` CI.
