@@ -59,7 +59,7 @@ V.home = () => {
   return `<div class="grid"><div class="kpi"><b>${S.meds.length}</b><span>${t('total')}</span></div><div class="kpi"><b>${today.length}</b><span>${t('today')}</span></div>
   <div class="kpi g"><b>${c('ok')}</b><span>${t('found')}</span></div><div class="kpi r"><b>${c('no')}</b><span>${t('nf')}</span></div></div>
   <div class="kpi y gap"><b>${unk}</b><span>${t('unk')}</span></div>
-  <div class="grid menu gap">${items.map(([v, i, k]) => `<button data-a="go" data-v="${v}"><i>${i}</i>${t(k)}</button>`).join('')}</div>`;
+ <div class="grid menu gap">${items.map(([v, i, k]) => `<button data-a="${v === 'add' ? 'add' : 'go'}" data-v="${v}"><i>${i}</i>${t(k)}</button>`).join('')}</div>`;
 };
 V.form = () => { const f = S.form, m = f.med || {};
   return `<h2>${m.id ? t('edit') : t('add')}</h2><div class="card">
